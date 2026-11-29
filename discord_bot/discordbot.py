@@ -26,9 +26,8 @@ async def on_guild_join(guild):
         "/대전대소식 - 대전대학교의 공지사항을 검색합니다. \n"
         "사용 방법: "
         "1. /대전대소식 명령어를 입력하고, "
-        "봇이 카테고리 선택을 요청하면 학사, 장학, 행사 중 하나를 선택하세요. \n"
-        "2. 그 후 검색하고자 하는 키워드를 슬래시(/)와 함께 입력합니다. \n"
-        "3. 명령어를 한번 입력하면 봇은 꺼집니다. 한번 더 입력하고싶다면 다시 /대전대소식을 입력한 뒤 선택 항목을 입력해주세요."
+        "봇이 카테고리 선택을 요청하면 /학사, /장학, /행사, /컴공 중 하나를 입력하세요. \n"
+        "2. 명령어를 한번 입력하면 봇은 꺼집니다. 한번 더 입력하고싶다면 다시 /대전대소식을 입력한 뒤 선택 항목을 입력해주세요."
     )
 
 @bot.event
@@ -66,7 +65,7 @@ async def on_message(message):
                 mi = '2241'; bbsId = '1354'
 
             notice = webcrawling.get_dju_notice_with_category(mi, bbsId, "")
-            await message.channel.send(notice or "공지사항을 찾을 수 없습니다.")
+            await message.channel.send((notice or "공지사항을 찾을 수 없습니다.")[:2000]) # 디스코드 메세지 길이 제한(2000자)
 
         # 통학버스 카테고리 처리
         elif category in ["시간표", "노선", "시내버스"]:
@@ -79,7 +78,7 @@ async def on_message(message):
                 cntntsId = '1831'; mi = '2957'
 
             bus_info = get_bus_info(cntntsId, mi)
-            await message.channel.send(bus_info or f"{category} 정보를 찾을 수 없습니다.")
+            await message.channel.send((bus_info or f"{category} 정보를 찾을 수 없습니다.")[:2000]) # 디스코드 메세지 길이 제한(2000자)
         return
 
 # 봇 토큰
