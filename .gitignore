@@ -1,2 +1,8 @@
 # tocken
 *.txt
+
+# python cache
+__pycache__/
+
+# env
+.env

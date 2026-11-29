@@ -83,4 +83,4 @@ async def on_message(message):
         return
 
 # 봇 토큰
-bot.run('MTE3ODg1NTczNjYyMTY3MDQzMA.G2Gcao.hWjv8mur5QuJvTVE504vyTRlVO0BU9LdYktXyM')
+bot.run(os.getenv('DISCORD_TOKEN'))
